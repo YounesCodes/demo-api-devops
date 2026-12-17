@@ -1,0 +1,36 @@
+name: Pipeline CI
+
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
+
+permissions: # limiter les permissions du token du workflow au strict nécessaire
+  contents: read 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Installation des packages
+        run: pip install -r requirements-dev.txt
+
+      - name: Exécution des tests avc pytest
+        run: pytest -v
+  docker_build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build de l'image
+        run: docker build -t demo-api-devops .
