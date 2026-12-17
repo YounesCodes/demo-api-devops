@@ -3,3 +3,6 @@
 __pycache__
 .gitignore
 README.md
+test_app.py
+.pytest_cache
+requirements-dev.txt
