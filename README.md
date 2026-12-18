@@ -6,8 +6,8 @@ API REST en Python (FastAPI) dans le cadre du test technique.
 
 - API conteneurisée avec Docker
 - Tests avec Pytest
-- CI/CD avec Github Actions (to-do)
-- Déploiement sur Kubernetes (to-do)
+- CI avec Github Actions
+- Déploiement sur Kubernetes
 - IaC en Terraform (to-do)
 
 ### Endpoints de l'API
@@ -28,7 +28,7 @@ git clone https://github.com/YounesCodes/demo-api-devops
 cd demo-api-devops
 ```
 
-Deux méthodes pour lancer l'API:
+Trois méthodes pour lancer l'API:
 
 #### 1. Serveur local:
 
@@ -55,6 +55,23 @@ docker build -t demo-api-devops .
 
 # démarrer le conteneur
 docker run -p 8000:8000 demo-api-devops
+```
+
+#### 3. Déployer sur Kubernetes avec kind:
+
+```bash
+# créer le cluster
+kind create cluster --name demo
+
+# build l'image et la charger dans le cluster
+docker build -t demo-api-devops:1.0 .
+kind load docker-image demo-api-devops:1.0 --name demo
+
+# déployer
+kubectl apply -f k8s/
+
+# accéder à l'API
+kubectl port-forward svc/api-service 8000:80
 ```
 
 ### Choix techniques
