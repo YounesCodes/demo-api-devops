@@ -21,7 +21,7 @@ def todo():
         {"id": 1, "name": "build docker image", "status":"done"},
         {"id": 2, "name": "build and test github actions pipeline", "status":"done"},
         {"id": 3, "name": "deploy to k8s", "status":"done"},
-        {"id": 4, "name": "IaC with Terraform", "status":"wip"}
+        {"id": 4, "name": "cluster creation with Terraform", "status":"done"}
       ]
     }
 
